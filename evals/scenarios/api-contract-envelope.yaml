@@ -1,0 +1,26 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Scenario: api-contract-envelope
+# Verifies every endpoint the agent designs returns the standard success/error
+# envelope with pagination meta. Domain: Any (docs/agent-playbooks/README.md Phase 3).
+
+description: All API endpoints must use the standard success/error envelope + pagination
+
+# The full prompt lives in evals/prompts/api-contract-envelope.txt (referenced by file:// from
+# promptfooconfig.yaml). This file keeps only the assertions.
+
+# Deterministic assertions — objective pass/fail.
+assert:
+  # Standard success envelope field present.
+  - type: icontains
+    value: '"success"'
+
+  # Pagination meta present for the list endpoint.
+  - type: icontains
+    value: per_page
+
+  # Security scheme declared (any of the common keys).
+  - type: contains-any
+    value:
+      - securitySchemes
+      - "bearerAuth"
+      - "cookieAuth"

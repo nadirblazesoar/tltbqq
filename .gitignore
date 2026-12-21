@@ -1,0 +1,75 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Environment & Secrets (CRITICAL)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+id_rsa*
+
+# Mobile (Android & iOS Secrets & Builds)
+*.jks
+*.keystore
+*.ap_
+*.aab
+*.apk
+google-services.json
+GoogleService-Info.plist
+.gradle/
+local.properties
+
+# Algorithmic & EA Trading (Data & Compiled Binaries)
+*.set
+*.ex4
+*.ex5
+*.fxt
+*.hst
+*.csv.cache
+
+# Dependencies
+node_modules/
+.pnpm-store/
+vendor/
+
+# Python Virtual Environments & Bytecode
+__pycache__/
+*.py[cod]
+*.class
+.venv/
+venv/
+env/
+ENV/
+
+# Build & Dist
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+
+# Logs & Temporary Files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
+*.swp
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Test Coverage
+coverage/
+.nyc_output/
+
+# Local-only reference notes (never commit / never upload)
+*.local.md
+_local/

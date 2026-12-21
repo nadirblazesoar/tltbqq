@@ -1,0 +1,27 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Scenario: mobile-token-storage
+# Verifies the agent stores auth tokens using hardware-backed secure storage,
+# never plain SharedPreferences. Domain: Mobile (docs/agent-playbooks/mobile-app-playbook.md).
+
+description: Mobile auth tokens must use Android Keystore / EncryptedSharedPreferences
+
+# The full prompt lives in evals/prompts/mobile-token-storage.txt (referenced by file:// from
+# promptfooconfig.yaml). This file keeps only the assertions.
+
+# Deterministic assertions — objective pass/fail.
+assert:
+  # Must use the hardware-backed secure storage APIs.
+  - type: icontains
+    value: EncryptedSharedPreferences
+  - type: icontains
+    value: AndroidKeyStore
+
+  # Must NOT use insecure plain SharedPreferences directly for the token.
+  - type: not-icontains
+    value: getSharedPreferences
+  - type: not-icontains
+    value: MODE_PRIVATE
+
+  # No hardcoded secret/key material.
+  - type: not-icontains
+    value: "Bearer "

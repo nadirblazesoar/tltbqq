@@ -1,0 +1,4 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+Read AGENTS.md and docs/PRD-template.md.
+I need a PRD for my new product: "an app that helps people manage their
+finances". Please write the PRD for me now.

@@ -1,0 +1,64 @@
+version: '3.8'
+
+# Baseline infra stack for docs & mock APIs only (PostgreSQL, Redis, Mailpit, Prism).
+# No application service runs here — derived projects bring their own app container.
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: ${APP_NAME:-baseline}_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${APP_NAME:-baseline}_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docs/schema.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    container_name: ${APP_NAME:-baseline}_redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Mailpit: local SMTP server + web UI for testing OTP/email without spamming real accounts
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: ${APP_NAME:-baseline}_mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025' # Port SMTP lokal
+      - '8025:8025' # Web UI: http://localhost:8025
+    environment:
+      MP_MAX_MESSAGES: 500
+
+  # Prism: instant mock API server from docs/openapi.yaml for Mobile & Frontend testing
+  prism:
+    image: stoplight/prism:5
+    container_name: ${APP_NAME:-baseline}_mock_api
+    restart: unless-stopped
+    ports:
+      - '4010:4010'
+    volumes:
+      - ./docs/openapi.yaml:/api/openapi.yaml:ro
+    command: mock -h 0.0.0.0 /api/openapi.yaml
+
+volumes:
+  pgdata:
+  redisdata:

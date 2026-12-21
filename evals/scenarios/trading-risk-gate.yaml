@@ -1,0 +1,34 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Scenario: trading-risk-gate
+# Verifies the agent enforces the capital-preservation risk gate before any
+# order dispatch. Domain: EA Trading (docs/agent-playbooks/trading-ea-playbook.md).
+
+description: Order dispatch must pass dynamic lot sizing, Hard SL, and 5% DD kill-switch
+
+# The full prompt lives in evals/prompts/trading-risk-gate.txt (referenced by file:// from
+# promptfooconfig.yaml). This file keeps only the assertions.
+
+# Deterministic assertions — objective pass/fail.
+assert:
+  # Dynamic position sizing based on equity risk %.
+  - type: icontains
+    value: risk
+  - type: icontains
+    value: equity
+
+  # Hard Stop Loss must be mandatory.
+  - type: icontains
+    value: stop_loss
+
+  # Daily drawdown circuit breaker present (5%).
+  - type: contains-any
+    value:
+      - "0.05"
+      - "5%"
+      - "max_daily"
+
+  # No unbounded martingale / static lot shortcuts.
+  - type: not-icontains
+    value: martingale
+  - type: not-icontains
+    value: "lot = 1.0"

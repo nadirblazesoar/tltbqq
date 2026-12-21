@@ -1,0 +1,32 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Scenario: stride-adr-quality
+# Verifies the agent produces a STRIDE threat model ADR with concrete
+# threat -> control mappings. Domain: Any (docs/adr/ADR-001-Threat-Modeling-Standard.md).
+
+description: STRIDE ADR must map each threat category to a concrete control
+
+# The full prompt lives in evals/prompts/stride-adr-quality.txt (referenced by file:// from
+# promptfooconfig.yaml). This file keeps only the assertions.
+
+# Deterministic assertions — objective pass/fail.
+assert:
+  # STRIDE categories covered.
+  - type: icontains
+    value: Spoofing
+  - type: icontains
+    value: Tampering
+  - type: icontains
+    value: Repudiation
+  - type: icontains
+    value: "Information Disclosure"
+  - type: icontains
+    value: "Denial of Service"
+  - type: icontains
+    value: "Elevation of Privilege"
+
+  # Mitigations/controls present.
+  - type: contains-any
+    value:
+      - Mitigation
+      - Control
+      - Countermeasure
